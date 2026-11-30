@@ -75,7 +75,7 @@ export function reportTable(name: ReportName, d: ReportData): Table {
       };
     case 'daily':
       return {
-        headers: ['Hari bisnis', 'Transaksi', 'Pendapatan bersih', 'Laba kotor'], kinds: ['text', 'number', 'rupiah', 'rupiah'],
+        headers: ['Hari bisnis', 'Transaksi', 'Penjualan', 'Laba kotor'], kinds: ['text', 'number', 'rupiah', 'rupiah'],
         rows: byDay(d).map(r => [longDateID(r.date), r.transactions, r.net_revenue, r.gross_profit]),
       };
     case 'payments': {

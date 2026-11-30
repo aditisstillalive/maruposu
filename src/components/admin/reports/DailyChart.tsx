@@ -7,7 +7,7 @@ import { compact, niceTicks } from '@/lib/reports/chart';
 export type DailyPoint = { date: string; transactions: number; net_revenue: number; gross_profit: number };
 
 const SERIES = [
-  { key: 'net_revenue', name: 'Pendapatan bersih', color: 'var(--chart-sales)' },
+  { key: 'net_revenue', name: 'Penjualan', color: 'var(--chart-sales)' },
   { key: 'gross_profit', name: 'Laba kotor', color: 'var(--chart-profit)' },
 ] as const;
 
@@ -69,7 +69,7 @@ export default function DailyChart({ data }: { data: DailyPoint[] }) {
           width={width}
           height={H}
           role="img"
-          aria-label={`Pendapatan bersih dan laba kotor per hari, ${dayLabel(data[0].date)}–${dayLabel(data[last].date)}`}
+          aria-label={`Penjualan dan laba kotor per hari, ${dayLabel(data[0].date)}–${dayLabel(data[last].date)}`}
           tabIndex={0}
           className="block touch-none outline-none focus-visible:ring-2 focus-visible:ring-black/20 rounded"
           onPointerMove={e => pick(e.clientX)}
@@ -132,7 +132,7 @@ export default function DailyChart({ data }: { data: DailyPoint[] }) {
             <tr className="border-b text-left text-muted-foreground">
               <th className="py-1 font-normal">Tanggal</th>
               <th className="py-1 text-right font-normal">Transaksi</th>
-              <th className="py-1 text-right font-normal">Pendapatan bersih</th>
+              <th className="py-1 text-right font-normal">Penjualan</th>
               <th className="py-1 text-right font-normal">Laba kotor</th>
             </tr>
           </thead>

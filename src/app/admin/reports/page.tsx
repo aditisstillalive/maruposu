@@ -53,7 +53,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
             </div>
           )}
           <DataTable
-            columns={[{ label: 'Hari bisnis' }, { label: 'Transaksi', numeric: true }, { label: 'Pendapatan bersih', numeric: true }, { label: 'Laba kotor', numeric: true }]}
+            columns={[{ label: 'Hari bisnis' }, { label: 'Transaksi', numeric: true }, { label: 'Penjualan', numeric: true }, { label: 'Laba kotor', numeric: true }]}
             rows={days.map(d => [longDateID(d.date), d.transactions, formatRupiah(d.net_revenue), formatRupiah(d.gross_profit)])}
             total={days.length > 1 ? ['Total', sum('transactions'), formatRupiah(sum('net_revenue')), formatRupiah(sum('gross_profit'))] : undefined}
           />
